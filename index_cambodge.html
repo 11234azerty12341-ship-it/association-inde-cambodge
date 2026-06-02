@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solidarité Cambodge - Association</title>
+  <meta name="description" content="ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="theme-cambodia">
+
+  <!-- En-tête de navigation -->
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        INDE & CAMBODGE<span>.</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index_cambodge.html" class="active">Accueil</a></li>
+          <li><a href="materiel.html">Matériel</a></li>
+          <li><a href="financement.html">Financement</a></li>
+          <li><a href="recruter.html">Recruter</a></li>
+          <li><a href="caritative.html">Journée caritative</a></li>
+          <li><a href="missions.html">Missions</a></li>
+        </ul>
+
+        <!-- Commutateur de pays (Double Page d'Accueil par redirections HTML) -->
+        <div class="toggle-wrapper" aria-label="Choisir le pays d'action">
+          <a href="index.html" class="toggle-btn toggle-india">🇮🇳 Inde</a>
+          <a href="index_cambodge.html" class="toggle-btn toggle-cambodia">🇰🇭 Cambodge</a>
+          <div class="toggle-slider"></div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenu Principal -->
+  <main>
+    
+    <!-- SECTION A : Présentation (Hero Section - Version CAMBODGE) -->
+    <section class="hero-section" id="section-presentation">
+      
+      <div class="hero-content">
+        <h1>Bâtir un avenir solidaire au <span>Cambodge</span></h1>
+        <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        <div class="btn-group">
+          <a href="financement.html" class="btn btn-primary">Financement</a>
+          <a href="materiel.html" class="btn btn-secondary">Matériel</a>
+          <a href="recruter.html" class="btn btn-tertiary">Nous rejoindre</a>
+        </div>
+      </div>
+
+      <!-- Illustration (Positionnement d'Image) -->
+      <div class="image-container">
+        <div class="image-placeholder">
+          <span>le texte en dessous sera remplacé par une image</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECTION B : Quelles sont les actions concrètes ? -->
+    <section id="section-actions">
+      <div class="actions-header">
+        <h2>Nos Actions Concrètes</h2>
+        <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+      </div>
+
+      <div class="actions-grid">
+        
+        <!-- Cartes d'Actions CAMBODGE -->
+        <div class="action-card">
+          <div class="action-icon">💧</div>
+          <h3>Accès à l'Eau Pure</h3>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        </div>
+        <div class="action-card">
+          <div class="action-icon">🏫</div>
+          <h3>Écoles de Brousse</h3>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        </div>
+        <div class="action-card">
+          <div class="action-icon">🥬</div>
+          <h3>Agroécologie Familiale</h3>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION C : Carte Interactive des Missions -->
+    <section id="section-carte">
+      <div class="map-container">
+        
+        <!-- Rendu de la carte interactive SVG -->
+        <div class="map-visual">
+          <svg class="svg-map" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100%" height="100%" fill="none"/>
+            
+            <path d="M 300,180 L 380,180 L 400,240 L 320,260 L 290,220 Z" fill="rgba(18, 76, 129, 0.08)" stroke="var(--color-primary)" stroke-width="1.5" stroke-dasharray="4"/>
+
+            <g stroke="#ccc" stroke-width="1">
+              <line x1="330" y1="200" x2="370" y2="210" />
+              <line x1="330" y1="200" x2="350" y2="240" />
+            </g>
+
+            <!-- Pins cliquables CAMBODGE -->
+            <g class="map-pin" data-country="cambodia" data-id="siemreap" transform="translate(325, 200)">
+              <circle r="8" fill="var(--color-primary)"/>
+              <circle r="4" fill="#fff"/>
+              <text x="-65" y="4" class="map-pin-label">Siem Reap</text>
+            </g>
+            <g class="map-pin" data-country="cambodia" data-id="battambang" transform="translate(305, 230)">
+              <circle r="8" fill="var(--color-primary)"/>
+              <circle r="4" fill="#fff"/>
+              <text x="-70" y="4" class="map-pin-label">Battambang</text>
+            </g>
+            <g class="map-pin" data-country="cambodia" data-id="phnompenh" transform="translate(355, 250)">
+              <circle r="8" fill="var(--color-primary)"/>
+              <circle r="4" fill="#fff"/>
+              <text x="12" y="4" class="map-pin-label">Phnom Penh</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Détails de la mission sélectionnée -->
+        <div class="map-details">
+          <h2>Nos Missions Actives</h2>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+          <div id="mission-detail-box">
+            <!-- Injecté dynamiquement par app.js -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION E : Éthique -->
+    <section class="ethics-section" id="section-ethique">
+      
+      <!-- Conteneur Narratif CAMBODGE -->
+      <div class="ethics-content">
+        <h2>Notre Rigueur Éthique au Cambodge</h2>
+        <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+      </div>
+
+      <div class="ethics-values">
+        <div class="value-box">
+          <h4>Transparence 100%</h4>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        </div>
+        <div class="value-box">
+          <h4>Respect Culturel</h4>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        </div>
+        <div class="value-box">
+          <h4>Autonomie Durable</h4>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        </div>
+        <div class="value-box">
+          <h4>Partenaires Locaux</h4>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Appels à l'action finaux (CTA) -->
+    <div class="global-ctas">
+      <h3>Soutenir Notre Action Humanitaire</h3>
+      <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+      <div class="btn-group">
+        <a href="financement.html" class="btn btn-primary">Financement</a>
+        <a href="materiel.html" class="btn btn-secondary">Matériel</a>
+        <a href="recruter.html" class="btn btn-tertiary">Devenir Bénévole</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Pied de page -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>INDE & CAMBODGE</h3>
+        <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        <span style="color: #a0a5a2; font-size: 0.85rem;">© 2026 Association Solidarité Inde-Cambodge.</span>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="materiel.html">Matériel</a></li>
+          <li><a href="financement.html">Financement</a></li>
+          <li><a href="recruter.html">Recruter</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Agir</h4>
+        <ul>
+          <li><a href="financement.html">Faire un don financier</a></li>
+          <li><a href="materiel.html">Donner du matériel</a></li>
+          <li><a href="recruter.html">Devenir membre actif</a></li>
+          <li><a href="caritative.html">Participer à une journée caritative</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Site Web associatif éco-conçu et accessible.</p>
+      <p>Mentions légales & Politique de confidentialité</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

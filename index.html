@@ -1,94 +1,222 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AMTAO | Soutien humanitaire en Inde et au Cambodge</title>
-    <meta name="description" content="Association humanitaire AMTAO. Actions concrètes en Inde et au Cambodge pour l'éducation, la santé et le développement local.">
-    <!-- Polices -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <!-- Styles -->
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/components.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solidarité Inde - Association</title>
+  <meta name="description" content="ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses">
+  <link rel="stylesheet" href="index.css">
 </head>
-<body>
+<body class="theme-india">
 
-    <header>
-        <div class="container">
-            <a href="index.html" class="logo">AMTAO</a>
-            <div class="menu-toggle" id="mobile-menu">☰</div>
-            <nav id="nav-menu">
-                <ul>
-                    <li><a href="index.html" class="active">Accueil</a></li>
-                    <li><a href="projets.html">Nos Projets</a></li>
-                    <li><a href="ethique.html">Éthique</a></li>
-                    <li><a href="evenements.html">Événements</a></li>
-                    <li><a href="galerie.html">Galerie</a></li>
-                    <li><a href="soutenir.html" class="btn btn-primary" style="color: white; padding: 0.5rem 1rem;">Soutenir</a></li>
-                </ul>
-            </nav>
+  <!-- En-tête de navigation -->
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        INDE & CAMBODGE<span>.</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Accueil</a></li>
+          <li><a href="materiel.html">Matériel</a></li>
+          <li><a href="financement.html">Financement</a></li>
+          <li><a href="recruter.html">Recruter</a></li>
+          <li><a href="caritative.html">Journée caritative</a></li>
+          <li><a href="missions.html">Missions</a></li>
+        </ul>
+
+        <!-- Commutateur de pays (Double Page d'Accueil par redirections HTML) -->
+        <div class="toggle-wrapper" aria-label="Choisir le pays d'action">
+          <a href="index.html" class="toggle-btn toggle-india">🇮🇳 Inde</a>
+          <a href="index_cambodge.html" class="toggle-btn toggle-cambodia">🇰🇭 Cambodge</a>
+          <div class="toggle-slider"></div>
         </div>
-    </header>
+      </nav>
+    </div>
+  </header>
 
-    <main class="fade-in">
-        <!-- Hero Section -->
-        <section class="hero mt-lg text-center">
-            <div class="container">
-                <h1>Soutenir l'avenir en Inde et au Cambodge</h1>
-                <p class="text-light">Une action humanitaire directe, éthique et transparente pour améliorer durablement les conditions de vie.</p>
-                <div class="mt-md">
-                    <a href="projets.html" class="btn btn-primary">Découvrir nos actions</a>
-                    <a href="soutenir.html" class="btn btn-outline">Nous soutenir</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Mission Section -->
-        <section class="mission mt-xl">
-            <div class="container">
-                <div class="grid-2">
-                    <div>
-                        <h2>Notre Mission</h2>
-                        <p>AMTAO œuvre pour l’amélioration des conditions de vie des populations les plus défavorisées en Inde et au Cambodge. En partenariat avec des ONG locales, nous mettons en place des projets concrets et durables.</p>
-                        <p>Notre engagement repose sur la transparence financière, l'éthique opérationnelle et le respect profond des cultures locales.</p>
-                    </div>
-                    <!-- Placeholder pour une image -->
-                    <div style="background: var(--color-border); height: 300px; border-radius: var(--radius-md);"></div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <div class="footer-info">
-                <h3>AMTAO</h3>
-                <p>Soutien humanitaire en Inde et au Cambodge.</p>
-                <p>Association loi 1901.</p>
-            </div>
-            <div class="footer-links">
-                <h3>Navigation</h3>
-                <ul>
-                    <li><a href="index.html">Accueil</a></li>
-                    <li><a href="projets.html">Nos Projets</a></li>
-                    <li><a href="ethique.html">Éthique</a></li>
-                    <li><a href="soutenir.html">Faire un don</a></li>
-                </ul>
-            </div>
-            <div class="footer-contact">
-                <h3>Contact</h3>
-                <p>Email: contact@amtao.org</p>
-                <p>Localisation: Mouxy, France</p>
-            </div>
+  <!-- Contenu Principal -->
+  <main>
+    
+    <!-- SECTION A : Présentation (Hero Section - Version INDE) -->
+    <section class="hero-section" id="section-presentation">
+      
+      <div class="hero-content">
+        <h1>Bâtir un avenir solidaire en <span>Inde</span></h1>
+        <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        <div class="btn-group">
+          <a href="financement.html" class="btn btn-primary">Financement</a>
+          <a href="materiel.html" class="btn btn-secondary">Matériel</a>
+          <a href="recruter.html" class="btn btn-tertiary">Nous rejoindre</a>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 AMTAO - Tous droits réservés. Refonte moderne.</p>
-        </div>
-    </footer>
+      </div>
 
-    <script src="js/main.js"></script>
+      <!-- Illustration (Positionnement d'Image) -->
+      <div class="image-container">
+        <div class="image-placeholder">
+          <span>le texte en dessous sera remplacé par une image</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECTION B : Quelles sont les actions concrètes ? -->
+    <section id="section-actions">
+      <div class="actions-header">
+        <h2>Nos Actions Concrètes</h2>
+        <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+      </div>
+
+      <div class="actions-grid">
+        
+        <!-- Cartes d'Actions INDE -->
+        <div class="action-card">
+          <div class="action-icon">📚</div>
+          <h3>Scolarisation Garantie</h3>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        </div>
+        <div class="action-card">
+          <div class="action-icon">🩺</div>
+          <h3>Cliniques Mobiles</h3>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        </div>
+        <div class="action-card">
+          <div class="action-icon">🌾</div>
+          <h3>Autonomie des Femmes</h3>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION C : Carte Interactive des Missions -->
+    <section id="section-carte">
+      <div class="map-container">
+        
+        <!-- Rendu de la carte interactive SVG -->
+        <div class="map-visual">
+          <svg class="svg-map" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100%" height="100%" fill="none"/>
+            
+            <path d="M 120,80 L 190,80 L 220,130 L 160,240 L 120,200 L 90,140 Z" fill="rgba(212, 91, 20, 0.08)" stroke="var(--color-primary)" stroke-width="1.5" stroke-dasharray="4"/>
+
+            <g stroke="#ccc" stroke-width="1">
+              <line x1="130" y1="110" x2="160" y2="150" />
+              <line x1="160" y1="150" x2="180" y2="200" />
+            </g>
+
+            <!-- Pins cliquables INDE -->
+            <g class="map-pin" data-country="india" data-id="delhi" transform="translate(130, 110)">
+              <circle r="8" fill="var(--color-primary)"/>
+              <circle r="4" fill="#fff"/>
+              <text x="12" y="4" class="map-pin-label">Delhi</text>
+            </g>
+            <g class="map-pin" data-country="india" data-id="rajasthan" transform="translate(95, 150)">
+              <circle r="8" fill="var(--color-primary)"/>
+              <circle r="4" fill="#fff"/>
+              <text x="-65" y="4" class="map-pin-label">Rajasthan</text>
+            </g>
+            <g class="map-pin" data-country="india" data-id="calcutta" transform="translate(195, 170)">
+              <circle r="8" fill="var(--color-primary)"/>
+              <circle r="4" fill="#fff"/>
+              <text x="12" y="4" class="map-pin-label">Calcutta</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Détails de la mission sélectionnée -->
+        <div class="map-details">
+          <h2>Nos Missions Actives</h2>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+          <div id="mission-detail-box">
+            <!-- Injecté dynamiquement par app.js -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION E : Éthique -->
+    <section class="ethics-section" id="section-ethique">
+      
+      <div class="ethics-content">
+        <h2>Notre Engagement Éthique en Inde</h2>
+        <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+      </div>
+
+      <div class="ethics-values">
+        <div class="value-box">
+          <h4>Transparence 100%</h4>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        </div>
+        <div class="value-box">
+          <h4>Respect Culturel</h4>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        </div>
+        <div class="value-box">
+          <h4>Autonomie Durable</h4>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        </div>
+        <div class="value-box">
+          <h4>Partenaires Locaux</h4>
+          <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Appels à l'action finaux (CTA) -->
+    <div class="global-ctas">
+      <h3>Soutenir Notre Action Humanitaire</h3>
+      <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+      <div class="btn-group">
+        <a href="financement.html" class="btn btn-primary">Financement</a>
+        <a href="materiel.html" class="btn btn-secondary">Matériel</a>
+        <a href="recruter.html" class="btn btn-tertiary">Devenir Bénévole</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Pied de page -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>INDE & CAMBODGE</h3>
+        <p>ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses</p>
+        <span style="color: #a0a5a2; font-size: 0.85rem;">© 2026 Association Solidarité Inde-Cambodge.</span>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="materiel.html">Matériel</a></li>
+          <li><a href="financement.html">Financement</a></li>
+          <li><a href="recruter.html">Recruter</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Agir</h4>
+        <ul>
+          <li><a href="financement.html">Faire un don financier</a></li>
+          <li><a href="materiel.html">Donner du matériel</a></li>
+          <li><a href="recruter.html">Devenir membre actif</a></li>
+          <li><a href="caritative.html">Participer à une journée caritative</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Site Web associatif éco-conçu et accessible.</p>
+      <p>Mentions légales & Politique de confidentialité</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
 </body>
 </html>
