@@ -1,48 +1,53 @@
 document.addEventListener('DOMContentLoaded', () => {
   const body = document.body;
-  
-  // Répétition calibrée du texte d'évaluation
-  const textMedium = "ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ";
 
-  // Données de missions
+  // Description des missions avec numérotation séquentielle des paragraphes
+  const textIndia4 = "4. ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses";
+  const textIndia5 = "5. ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses";
+  const textIndia6 = "6. ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses";
+
+  const textCambodia18 = "18. ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses";
+  const textCambodia19 = "19. ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses";
+  const textCambodia20 = "20. ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses ceci est un texte pour se rendre compte des choses";
+
   const missionsData = {
     india: [
       {
         id: 'delhi',
         title: 'Soutien Scolaire et Nutrition - Slums de Delhi',
-        description: textMedium
+        description: textIndia4
       },
       {
         id: 'rajasthan',
         title: 'Accès aux Soins Primaires - Villages du Rajasthan',
-        description: textMedium
+        description: textIndia5
       },
       {
         id: 'calcutta',
         title: 'Foyer d\'Hébergement pour Orphelins - Calcutta',
-        description: textMedium
+        description: textIndia6
       }
     ],
     cambodia: [
       {
         id: 'siemreap',
         title: 'Eau Potable et Assainissement - Siem Reap',
-        description: textMedium
+        description: textCambodia18
       },
       {
         id: 'battambang',
         title: 'Centre d\'Apprentissage Agricole - Battambang',
-        description: textMedium
+        description: textCambodia19
       },
       {
         id: 'phnompenh',
         title: 'Soutien Scolaire et Logement - Phnom Penh',
-        description: textMedium
+        description: textCambodia20
       }
     ]
   };
 
-  // --- Gestion Sécurisée de la Persistance (Façon Dark Mode) ---
+  // --- Gestion de la persistance du Thème (Dark/Light/Country Mode) ---
   let activeTheme = 'india';
 
   function getSavedTheme() {
@@ -72,21 +77,51 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Détection robuste des pages supportant les Clean URLs de serveurs locaux (ex: /index_cambodge sans .html)
+  // Détection robuste des pages d'accueil supportant les Clean URLs
   const path = window.location.pathname.toLowerCase();
   const isHomepage = path.includes('index') || path === '/' || path.endsWith('/');
 
   if (isHomepage) {
-    // Si on est sur une page d'accueil, on lit la classe hardcodée du body et on l'enregistre dans le localStorage
+    // Sur la page d'accueil, on lit la classe hardcodée du body et on l'enregistre
     if (body.classList.contains('theme-cambodia')) {
       saveTheme('cambodia');
     } else {
       saveTheme('india');
     }
   } else {
-    // Si on est sur une page secondaire, on applique la charte sauvegardée
+    // Sur une page secondaire, on applique la charte sauvegardée
     applyTheme(getSavedTheme());
+
+    // Gestion de la bascule interactive sur les pages secondaires (sans redirection)
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) {
+      const btnIndia = themeToggle.querySelector('.toggle-india');
+      const btnCambodia = themeToggle.querySelector('.toggle-cambodia');
+
+      if (btnIndia && btnCambodia) {
+        btnIndia.addEventListener('click', (e) => {
+          e.preventDefault();
+          applyTheme('india');
+          saveTheme('india');
+        });
+        btnCambodia.addEventListener('click', (e) => {
+          e.preventDefault();
+          applyTheme('cambodia');
+          saveTheme('cambodia');
+        });
+      }
+    }
   }
+
+  // --- Gestion du survol permanent des CTAs (Call to Action) ---
+  function initCTAButtonHover() {
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('mouseenter', () => {
+        btn.classList.add('btn-hovered');
+      });
+    });
+  }
+  initCTAButtonHover();
 
   // --- Gestion de la Carte Interactive (Section C) ---
   const missionDetailContainer = document.getElementById('mission-detail-box');
@@ -96,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const isCambodia = body.classList.contains('theme-cambodia');
     const currentMissions = isCambodia ? missionsData.cambodia : missionsData.india;
     
-    // Masquer ou afficher les pins de la carte SVG selon le thème
+    // Masquer ou afficher les pins de la carte SVG selon la page d'accueil active
     mapPins.forEach(pin => {
       const pinCountry = pin.getAttribute('data-country');
       if (pinCountry === (isCambodia ? 'cambodia' : 'india')) {
@@ -110,7 +145,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Charger par défaut la première mission disponible
     if (currentMissions && currentMissions.length > 0) {
       displayMissionDetails(currentMissions[0]);
-      // Activer visuellement le premier pin correspondant
       const firstPin = document.querySelector(`.map-pin[data-id="${currentMissions[0].id}"]`);
       if (firstPin) firstPin.classList.add('active');
     }
@@ -130,10 +164,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Écouteurs de clics sur les pins de la carte
   mapPins.forEach(pin => {
     pin.addEventListener('click', (e) => {
-      // Désactiver tous les autres pins
       mapPins.forEach(p => p.classList.remove('active'));
-      
-      // Activer le pin actuel
       pin.classList.add('active');
       
       const missionId = pin.getAttribute('data-id');
@@ -148,5 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Initialisation de la carte
-  updateActiveMap();
+  if (document.querySelector('.svg-map')) {
+    updateActiveMap();
+  }
 });

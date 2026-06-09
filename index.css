@@ -210,7 +210,7 @@ body.theme-cambodia .toggle-slider {
 main {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 3rem 2rem;
+  padding: 1.5rem 2rem 5rem;
 }
 
 section {
@@ -231,35 +231,94 @@ section {
 }
 
 /* Section A : Présentation */
+/* Section A : Présentation */
 .hero-section {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3.5rem;
+  position: relative;
+  display: flex;
   align-items: center;
-  min-height: 500px;
-}
-
-.hero-content h1 {
-  font-size: 3rem;
-  margin-bottom: 1.5rem;
-  color: var(--color-primary);
-  transition: color var(--transition-speed) ease;
-}
-
-.hero-content p {
-  font-size: 1.15rem;
-  color: var(--text-light);
-  margin-bottom: 2rem;
-}
-
-.image-container {
+  justify-content: center;
+  min-height: 550px;
   border-radius: var(--border-radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-medium);
-  background-color: var(--border-color);
+  width: 100%;
+}
+
+body.theme-india .hero-section {
+  background-image: url('images/india_hero.jpg');
+}
+
+body.theme-cambodia .hero-section {
+  background-image: url('images/cambodia_hero.png');
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55); /* Overlay sombre pour maximiser le contraste */
+  z-index: 1;
+}
+
+.hero-content {
   position: relative;
-  aspect-ratio: 4/3;
-  transition: transform 0.3s ease;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  padding: 3rem;
+  background-color: transparent; /* Espace blanc rendu transparent */
+  border-radius: var(--border-radius-md);
+  border: none; /* Pas de bordure blanche */
+  box-shadow: none; /* Pas d'ombre de boîte */
+  margin: 2rem;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #ffffff; /* Titre en blanc */
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.hero-content h1 span {
+  color: var(--color-primary);
+  display: block; /* Nom du pays sur une nouvelle ligne */
+  font-size: 4.5rem;
+  margin-top: 0.5rem;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.95); /* Texte de paragraphe en blanc */
+  margin-bottom: 2.5rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.hero-content .btn-group {
+  justify-content: center;
+}
+
+.image-caption-placeholder {
+  position: absolute;
+  bottom: 1rem;
+  right: 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 6px 16px;
+  border-radius: 50px;
+  z-index: 2;
+  box-shadow: var(--shadow-subtle);
+  transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+body.theme-cambodia .image-caption-placeholder {
+  background-color: rgba(244, 246, 248, 0.9);
 }
 
 .image-container:hover {
@@ -316,13 +375,24 @@ section {
   margin-bottom: 1rem;
 }
 
-.actions-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+.actions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
 }
 
-.action-card {
+.action-row {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.action-row.action-row-reverse {
+  grid-template-columns: 0.75fr 1.25fr;
+}
+
+.action-text {
   background-color: var(--bg-card);
   border-radius: var(--border-radius-md);
   padding: 2.5rem;
@@ -331,10 +401,41 @@ section {
   transition: all 0.3s ease;
 }
 
-.action-card:hover {
+.action-text:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow-medium);
   border-color: var(--color-primary);
+}
+
+.action-image {
+  height: 100%;
+  min-height: 280px;
+  display: flex;
+}
+
+.action-image .image-placeholder {
+  width: 100%;
+  height: 100%;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--border-radius-md);
+  background-color: var(--color-accent-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-light);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+  position: relative;
+  min-height: 240px;
+}
+
+.action-image:hover .image-placeholder {
+  border-color: var(--color-primary);
+  background-color: var(--color-accent-bg);
 }
 
 .action-icon {
@@ -351,12 +452,12 @@ section {
   transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
 }
 
-.action-card h3 {
+.action-text h3 {
   font-size: 1.35rem;
   margin-bottom: 1rem;
 }
 
-.action-card p {
+.action-text p {
   color: var(--text-light);
   font-size: 0.95rem;
 }
@@ -711,16 +812,19 @@ footer {
     gap: 2.5rem;
   }
   
-  .secondary-row, .secondary-row:nth-child(even) {
+  .secondary-row, .secondary-row:nth-child(even),
+  .action-row, .action-row.action-row-reverse {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
   
-  .secondary-row:nth-child(even) .secondary-text {
+  .secondary-row:nth-child(even) .secondary-text,
+  .action-row.action-row-reverse .action-text {
     order: 1;
   }
 
-  .secondary-row:nth-child(even) .image-container {
+  .secondary-row:nth-child(even) .image-container,
+  .action-row.action-row-reverse .action-image {
     order: 2;
   }
   
@@ -772,4 +876,31 @@ body.theme-cambodia .narrative-india {
 
 body.theme-cambodia .narrative-cambodia {
   display: block;
+}
+
+/* --- Styles pour les boutons d'action (CTAs) avec survol permanent --- */
+body.theme-india .btn {
+  background-color: var(--color-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--color-primary) !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+body.theme-india .btn:hover,
+body.theme-india .btn.btn-hovered {
+  background-color: var(--color-secondary) !important;
+  border-color: var(--color-secondary) !important;
+  color: #ffffff !important;
+}
+
+body.theme-cambodia .btn {
+  background-color: var(--color-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--color-primary) !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+body.theme-cambodia .btn:hover,
+body.theme-cambodia .btn.btn-hovered {
+  background-color: var(--color-secondary) !important;
+  border-color: var(--color-secondary) !important;
+  color: #ffffff !important;
 }
